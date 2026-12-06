@@ -637,7 +637,7 @@
   window.addEventListener('keydown', e => {
     state.keys[e.code] = true;
     if (e.repeat) return;
-    if (e.code === 'Space') {
+    if (e.code === 'Space' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
       e.preventDefault();
       triggerDash();
     } else if (e.code === 'KeyE') {

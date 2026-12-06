@@ -61,3 +61,8 @@ body.theme-lab {
 #hudTemp {
   color: #fbbf24;
 }
+
+@media (max-width: 640px) {
+  .welcome-title { font-size: 1.9rem; }
+  .welcome-play-btn { width: 100%; }
+}
