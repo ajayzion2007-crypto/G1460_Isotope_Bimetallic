@@ -619,6 +619,20 @@
     ctx.fillText(`${Math.round(rig.temp)}°`, rig.x, rig.y);
     ctx.restore();
 
+    const nextLatch = state.latches.find(l => l.unlocked && !l.tripped);
+    if (nextLatch) {
+      const d = Math.hypot(nextLatch.x - rig.x, nextLatch.y - rig.y);
+      if (d > 90) {
+        const a = Math.atan2(nextLatch.y - rig.y, nextLatch.x - rig.x);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(rig.x + Math.cos(a) * 26, rig.y + Math.sin(a) * 26, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
     // Draw particles
     state.particles.forEach(p => {
       ctx.save();
