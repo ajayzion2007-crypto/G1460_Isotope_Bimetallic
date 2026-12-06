@@ -597,6 +597,12 @@
     ctx.shadowColor = rig.dashing ? '#00f0ff' : rigColor;
     ctx.shadowBlur = rig.dashing ? 22 : 12;
     ctx.beginPath();
+    ctx.arc(rig.x, rig.y, rig.radius + 5, 0, Math.PI * 2);
+    ctx.strokeStyle = rig.temp > 65 ? 'rgba(251, 146, 60, 0.5)' : rig.temp < 35 ? 'rgba(56, 189, 248, 0.5)' : 'rgba(255, 255, 255, 0.25)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.beginPath();
     ctx.arc(rig.x, rig.y, rig.radius, 0, Math.PI * 2);
     ctx.fillStyle = rigColor;
     ctx.fill();
