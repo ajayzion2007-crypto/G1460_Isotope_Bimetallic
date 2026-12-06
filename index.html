@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1460 – Isotope Bimetallic | Thermal Simulation</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/gamehub.svg" />
+  <link rel="stylesheet" href="./css/common.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="theme-lab">
+  <!-- Standalone Welcome Page -->
+  <div id="welcomePage" class="welcome-page">
+    <div class="lab-bg-rings" aria-hidden="true"></div>
+
+    <header class="welcome-topbar">
+      <div class="welcome-badges">
+        <span class="game-id-badge">G1460</span>
+        <span class="welcome-pill">Genre: Simulation</span>
+        <span class="welcome-pill">Difficulty: Easy</span>
+      </div>
+      <div class="welcome-cta-row">
+        <button type="button" id="welcomeSoundBtn" class="gh-btn gh-btn-sm">Sound: ON</button>
+      </div>
+    </header>
+
+    <main class="welcome-main">
+      <section class="welcome-hero">
+        <div>
+          <p class="welcome-subtitle">MASTER THE THERMAL REACTION.</p>
+          <h1 class="welcome-title">ISOTOPE BIMETALLIC</h1>
+          <p class="welcome-desc">
+            Operate a half-life bimetallic thermal rig inside high-energy cyclotron containment rings. Absorb heat or cryo energy, bend thermal strips to trip circuit latches at exact heat thresholds, and dash past decaying particle trails while managing your dual-battery gauge.
+          </p>
+          <div class="welcome-cta-row">
+            <button type="button" id="welcomePlayBtn" class="gh-btn welcome-play-btn">PLAY GAME</button>
+            <button type="button" id="welcomeInstrBtn" class="gh-btn">INSTRUCTIONS</button>
+          </div>
+        </div>
+
+        <div class="welcome-preview" aria-label="Cyclotron Thermal Rig Preview">
+          <svg viewBox="0 0 360 240">
+            <defs>
+              <radialGradient id="labGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#060913" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="180" cy="120" r="105" fill="url(#labGlow)"/>
+            <circle cx="180" cy="120" r="92" fill="none" stroke="#00f0ff" stroke-opacity="0.55" stroke-width="2.5" class="spin-slow"/>
+            <circle cx="180" cy="120" r="60" fill="none" stroke="#3b82f6" stroke-dasharray="10 7" stroke-width="2"/>
+            <circle cx="105" cy="120" r="16" fill="rgba(249,115,22,0.28)" stroke="#fb923c" stroke-width="2"/>
+            <text x="105" y="124" text-anchor="middle" fill="#fff" font-size="9" font-family="Consolas">HEAT +</text>
+            <circle cx="255" cy="120" r="16" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2"/>
+            <text x="255" y="124" text-anchor="middle" fill="#fff" font-size="9" font-family="Consolas">CRYO -</text>
+            <circle cx="180" cy="48" r="14" fill="rgba(16,185,129,0.25)" stroke="#10b981" stroke-width="2"/>
+            <path d="M170 48 Q180 39 190 48" fill="none" stroke="#fff" stroke-width="2.5"/>
+            <circle cx="180" cy="120" r="14" fill="#38bdf8" stroke="#fff" stroke-width="2.5"/>
+            <text x="180" y="124" text-anchor="middle" fill="#060913" font-size="9" font-weight="bold" font-family="Consolas">50°</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="welcome-info-grid">
+        <article class="welcome-panel">
+          <h3>How to Play</h3>
+          <p>
+            1. Visit Orange <strong>HEAT +</strong> coils or Blue <strong>CRYO -</strong> vents to tune your rig's temperature.<br/>
+            2. Approach an unlocked circuit latch and press <strong>E</strong> to bend its bimetallic strip into the target temperature range.<br/>
+            3. Trip all latches across 5 escalating cyclotron levels before the containment timer runs out.
+          </p>
+        </article>
+        <article class="welcome-panel">
+          <h3>Keyboard Controls</h3>
+          <ul class="controls-list">
+            <li><span>Move Thermal Rig</span><span class="key-cap">WASD / Arrows</span></li>
+            <li><span>High-Speed Dash (Dual Battery)</span><span class="key-cap">SPACE</span></li>
+            <li><span>Bend Thermal Strip</span><span class="key-cap">E</span></li>
+            <li><span>Restart Level</span><span class="key-cap">R</span></li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <footer class="welcome-footer">
+      G1460 – Isotope Bimetallic • Team T113 • <a href="https://github.com/ajayzion2007-crypto/G1460_Isotope_Bimetallic" target="_blank" rel="noopener">GitHub Repository</a>
+    </footer>
+
+    <div id="welcomeInstrModal" class="game-overlay hidden">
+      <div class="overlay-card">
+        <h2>LAB BRIEFING</h2>
+        <p>Each circuit latch requires its bimetallic strip to reach a specific target temperature range.</p>
+        <ul class="controls-list">
+          <li><span>1. Adjust Rig Temp</span><span>Visit Orange Heat Coils (+) or Blue Cryo Vents (-)</span></li>
+          <li><span>2. Trip Circuit Latch</span><span>Stand near a strip and press <strong>E</strong></span></li>
+          <li><span>3. Dual-Battery Dash</span><span>Press <strong>SPACE</strong> to dash; Batteries A &amp; B recharge over time</span></li>
+          <li><span>4. Particle Trails</span><span>Dashing leaves decaying isotope barriers</span></li>
+        </ul>
+        <div class="overlay-actions">
+          <button type="button" id="closeWelcomeInstrBtn" class="gh-btn gh-btn-primary">Got It</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gameplay Environment -->
+  <div id="gameShell" class="game-shell hidden">
+    <header class="game-topbar">
+      <div class="game-brand">
+        <span class="game-id-badge">G1460</span>
+        <div class="game-title-group">
+          <h1>ISOTOPE BIMETALLIC</h1>
+          <span>Simulation • Cyclotron Thermal Lab</span>
+        </div>
+      </div>
+      <div class="game-controls-bar">
+        <button type="button" id="soundBtn" class="gh-btn gh-btn-sm">Sound: ON</button>
+        <button type="button" id="instructionsBtn" class="gh-btn gh-btn-sm">Instructions</button>
+        <button type="button" id="pauseBtn" class="gh-btn gh-btn-sm">Pause</button>
+        <button type="button" id="restartBtn" class="gh-btn gh-btn-sm">Restart (R)</button>
+        <button type="button" class="gh-btn gh-btn-sm back-to-welcome-btn">Welcome Page</button>
+      </div>
+    </header>
+
+    <section class="game-hud" aria-label="Game Status">
+      <div class="hud-item">
+        <span class="hud-label">Level</span>
+        <span class="hud-value" id="hudLevel">1 / 5</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Rig Temp</span>
+        <span class="hud-value" id="hudTemp">50°C</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Battery A / B</span>
+        <div class="dual-bat-wrap">
+          <div class="bat-bar"><div id="batAFill" class="bat-fill"></div></div>
+          <div class="bat-bar"><div id="batBFill" class="bat-fill bat-b"></div></div>
+        </div>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Latches Tripped</span>
+        <span class="hud-value" id="hudObjectives">0 / 2</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Timer</span>
+        <span class="hud-value" id="hudTimer">01:30</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Score</span>
+        <span class="hud-value" id="hudScore">0</span>
+      </div>
+    </section>
+
+    <main class="game-stage-wrap">
+      <canvas id="gameCanvas" class="game-canvas" width="960" height="580"></canvas>
+
+      <div id="menuOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>ISOTOPE BIMETALLIC</h2>
+          <p>Pilot the thermal rig inside cyclotron containment rings.</p>
+          <div class="overlay-actions">
+            <button type="button" id="startBtn" class="gh-btn gh-btn-primary">Start Simulation</button>
+            <button type="button" id="menuInstrBtn" class="gh-btn">How to Play</button>
+            <button type="button" class="gh-btn back-to-welcome-btn">Welcome Page</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="instrOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>LAB BRIEFING</h2>
+          <p>Each circuit latch requires its bimetallic strip to reach a specific target temperature range.</p>
+          <ul class="controls-list">
+            <li><span>1. Adjust Rig Temp</span><span>Visit Orange Heat Coils (+) or Blue Cryo Vents (-)</span></li>
+            <li><span>2. Trip Circuit Latch</span><span>Stand near a strip and press <strong>E</strong></span></li>
+            <li><span>3. Dual-Battery Dash</span><span>Press <strong>SPACE</strong> to dash; Batteries A &amp; B recharge over time</span></li>
+            <li><span>4. Particle Trails</span><span>Dashing leaves decaying isotope barriers</span></li>
+          </ul>
+          <div class="overlay-actions">
+            <button type="button" id="closeInstrBtn" class="gh-btn gh-btn-primary">Got It</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pauseOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>SIMULATION PAUSED</h2>
+          <p>Cyclotron containment is on standby.</p>
+          <div class="overlay-actions">
+            <button type="button" id="resumeBtn" class="gh-btn gh-btn-primary">Resume</button>
+            <button type="button" id="pauseRestartBtn" class="gh-btn">Restart Level</button>
+            <button type="button" id="pauseMenuBtn" class="gh-btn back-to-welcome-btn">Welcome Page</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="endOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2 id="endTitle">CONTAINMENT COMPLETE</h2>
+          <p id="endMessage">All bimetallic circuit latches stabilized.</p>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="label">Score</div>
+              <div class="val" id="endScore">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="label">Best Score</div>
+              <div class="val" id="endBest">0</div>
+            </div>
+          </div>
+          <div class="overlay-actions">
+            <button type="button" id="nextLevelBtn" class="gh-btn gh-btn-primary">Next Level</button>
+            <button type="button" id="retryBtn" class="gh-btn">Play Again</button>
+            <button type="button" class="gh-btn back-to-welcome-btn">Welcome Page</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/game.js"></script>
+</body>
+</html>

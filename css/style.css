@@ -1,0 +1,63 @@
+/* G1460 - Isotope Bimetallic Futuristic Lab Theme */
+body.theme-lab {
+  --theme-accent: #22d3ee;
+  --theme-grad: linear-gradient(135deg, #06b6d4, #2563eb);
+  --theme-border: rgba(34, 211, 238, 0.35);
+  background: radial-gradient(circle at 25% 15%, #0a2540 0%, #071226 50%, #040711 100%);
+}
+
+.lab-bg-rings {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 75% 25%, rgba(0, 240, 255, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(249, 115, 22, 0.08) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.spin-slow {
+  transform-origin: 180px 120px;
+  animation: labSpin 18s linear infinite;
+}
+
+@keyframes labSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.game-id-badge {
+  background: rgba(6, 182, 212, 0.16);
+  border-color: rgba(6, 182, 212, 0.45);
+  color: #22d3ee;
+}
+
+.dual-bat-wrap {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.bat-bar {
+  flex: 1;
+  height: 10px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bat-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #06b6d4, #22d3ee);
+  transition: width 0.08s linear;
+}
+
+.bat-fill.bat-b {
+  background: linear-gradient(90deg, #3b82f6, #818cf8);
+}
+
+#hudTemp {
+  color: #fbbf24;
+}
