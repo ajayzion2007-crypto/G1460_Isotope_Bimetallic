@@ -18,3 +18,7 @@ Tune your rig temperature at Heat Coils or Cryo Vents, then press E near an unlo
 | `Space` | High-speed dash (consumes dual battery) |
 | `E` | Bend thermal strip / trip nearby circuit latch |
 | `R` | Restart level |
+
+## Visual Indicators & Feedback
+
+A dynamic thermal aura ring around the rig shifts from cryo blue (`<35°C`) to thermal orange (`>65°C`), and `Shift` is supported as an alternate dash key.
