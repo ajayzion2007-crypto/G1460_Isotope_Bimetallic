@@ -543,7 +543,8 @@
           : 'rgba(71, 85, 105, 0.2)';
       ctx.fill();
       ctx.lineWidth = 2.5;
-      ctx.strokeStyle = color;
+      const inLatchRange = l.unlocked && !l.tripped && Math.hypot(state.rig.x - l.x, state.rig.y - l.y) < 52;
+      ctx.strokeStyle = inLatchRange ? '#00f0ff' : color;
       ctx.stroke();
 
       // Bimetallic strip visual (bends based on temperature)
